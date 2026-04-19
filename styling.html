@@ -1,0 +1,172 @@
+<!--
+  Name: Gyumin Kim
+  Date: 2026-04-19
+  Section: IAB 6068
+
+  This file is the main styling page for my room decorator website.
+  Users can change the room mood, add items, remove items, and reset the room.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Your Dream Room</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js" defer></script>
+  </head>
+
+  <body>
+    <!-- 상단 제목 영역 -->
+    <header class="styling-top">
+      <p class="hero-eyebrow">Decor Styling</p>
+      <h1 class="styling-title">Design My Dream Room</h1>
+    </header>
+
+    <!-- 왼쪽 조작 패널 + 오른쪽 방 미리보기 -->
+    <main class="editor-layout">
+      <!-- 왼쪽 조작 패널 -->
+      <section class="control-panel">
+        <!-- 무드 선택 카드 -->
+        <div class="panel-card">
+          <h2>Choose a Mood</h2>
+          <div class="button-group">
+            <!-- data-mood 값은 JS에서 읽어서 사용 -->
+            <button class="mood-btn" data-mood="cozy" type="button">
+              Cozy
+            </button>
+            <button class="mood-btn" data-mood="study" type="button">
+              Study
+            </button>
+            <button class="mood-btn" data-mood="night" type="button">
+              Night
+            </button>
+          </div>
+        </div>
+
+        <!-- 아이템 추가 카드 -->
+        <div class="panel-card">
+          <h2>Add Items</h2>
+          <div class="button-group">
+            <!-- data-item 값은 JS에서 room-bed, room-desk 같은 id와 연결 -->
+            <button class="item-btn" data-item="bed" type="button">Bed</button>
+            <button class="item-btn" data-item="desk" type="button">
+              Desk
+            </button>
+            <button class="item-btn" data-item="stand" type="button">
+              Stand
+            </button>
+            <button class="item-btn" data-item="plant" type="button">
+              Plant
+            </button>
+            <button class="item-btn" data-item="poster" type="button">
+              Poster
+            </button>
+            <button class="item-btn" data-item="laptop" type="button">
+              Laptop
+            </button>
+          </div>
+        </div>
+
+        <!-- 리셋 카드 -->
+        <div class="panel-card">
+          <h2>Actions</h2>
+          <div class="button-group">
+            <button id="reset-room" type="button">Reset Room</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 오른쪽 미리보기 패널 -->
+      <section class="preview-panel">
+        <!-- 실제 방이 보이는 영역 -->
+        <div id="room-preview" class="room-preview cozy">
+          <!-- 벽 -->
+          <div class="room-wall"></div>
+
+          <!-- 바닥 -->
+          <div class="room-floor"></div>
+
+          <!-- 아래 아이템들은 처음에는 hidden으로 숨김 -->
+          <div id="room-bed" class="room-item bed hidden">
+            <img src="bed.png" alt="Bed" />
+          </div>
+
+          <div id="room-poster" class="room-item poster hidden">
+            <img src="poster.png" alt="Poster" />
+          </div>
+
+          <div id="room-plant" class="room-item plant hidden">
+            <img src="plant.png" alt="Plant" />
+          </div>
+
+          <div id="room-desk" class="room-item desk hidden">
+            <img src="desk.png" alt="Desk" />
+          </div>
+
+          <div id="room-laptop" class="room-item laptop hidden">
+            <img src="laptop.png" alt="Laptop" />
+          </div>
+
+          <div id="room-stand" class="room-item stand hidden">
+            <img src="stand.png" alt="Stand lamp" />
+          </div>
+        </div>
+
+        <!-- 무드 설명 카드 -->
+        <div id="mood-card-wrapper" class="mood-card-wrapper">
+          <article id="mood-card" class="mood-card">
+            <h2>Cozy Mood</h2>
+            <p>
+              Warm lighting, soft colors, and a calm atmosphere for relaxing
+              evenings.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 선택된 아이템 목록 -->
+    <section class="selected-section">
+      <div class="selected-header">
+        <h2>Selected Items</h2>
+        <p>Your chosen decor items will appear here.</p>
+      </div>
+
+      <!-- JS가 appendChild로 카드들을 넣는 곳 -->
+      <div id="selected-items" class="selected-items"></div>
+    </section>
+
+    <!-- 출처 표기 footer -->
+    <footer class="site-footer">
+      <p>Sources</p>
+      <p>
+        <a href="https://www.pngwing.com/en/free-png-nhtzy">Stand</a>
+
+        <a
+          href="https://themortalsoul.com/products/arsenal-f-c-premium-wall-art?srsltid=AfmBOorgPlKUZrNjJNuhX0iM1DerEMX8gbBMqjjzDreRGOniREqisVWi"
+        >
+          Poster
+        </a>
+
+        <a href="https://chatgpt.com">Laptop</a>
+
+        <a
+          href="https://pngtree.com/element/down?id=NTY0ODc2Nw==&type=1&time=1776443059&token=YzljOWNiMWUyOGI1ODhmNmIyNWMzMWI1ODA5ZDE0OGM=&t=0"
+        >
+          Bed
+        </a>
+
+        <a href="https://www.freepik.com/free-photos-vectors/3d-plant-png"
+          >Plant</a
+        >
+
+        <a
+          href="https://www.pngfind.com/mpng/whJboi_click-to-view-gallery-desk-png-front-view/"
+        >
+          Desk
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>
